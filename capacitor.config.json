@@ -1,0 +1,11 @@
+{
+  "appId": "com.pronoterevise.app",
+  "appName": "PronoteRevise",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "ios": {
+    "contentInset": "automatic"
+  }
+}

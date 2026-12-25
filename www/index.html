@@ -1,0 +1,286 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1117" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PronoteRevise" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <title>PronoteRevise</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- iPad / Desktop Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">PR</div>
+        <div>
+          <div class="brand-name">PronoteRevise</div>
+          <div class="brand-sub" id="sidebar-user">Mode DÃ©mo</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Accueil</span>
+        </button>
+        <button class="nav-item" data-view="planning">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Planning</span>
+          <span class="nav-badge" id="badge-hw">0</span>
+        </button>
+        <button class="nav-item" data-view="revisions">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>RÃ©visions</span>
+          <span class="nav-badge" id="badge-sheets">0</span>
+        </button>
+        <button class="nav-item" data-view="flashcards">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="16" height="14" rx="2"/><path d="M6 6V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2"/></svg>
+          <span>Flashcards</span>
+          <span class="nav-badge accent" id="badge-fc">0</span>
+        </button>
+        <button class="nav-item" data-view="grades">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg>
+          <span>Notes</span>
+        </button>
+        <button class="nav-item" data-view="pomodoro">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/></svg>
+          <span>Focus</span>
+        </button>
+        <button class="nav-item" data-view="pronote">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span>Pronote</span>
+          <span class="status-dot" id="pronote-dot"></span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Tableau de bord</h1>
+          <p class="page-subtitle" id="page-subtitle">Tes rÃ©visions sur iPhone & iPad</p>
+        </div>
+        <button class="mode-chip" id="mode-chip" data-goto="pronote">Mode DÃ©mo</button>
+      </header>
+
+      <div class="content-scroll">
+        <!-- DASHBOARD -->
+        <section class="view active" id="view-dashboard">
+          <div class="kpi-grid" id="dashboard-kpis"></div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Prochaines Ã©chÃ©ances</h2>
+              <button class="link-btn" data-goto="planning">Tout voir â†’</button>
+            </div>
+            <div id="dashboard-upcoming" class="list-stack"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>MatiÃ¨res Ã  prioriser</h2>
+              <button class="link-btn" data-goto="grades">Notes â†’</button>
+            </div>
+            <div id="dashboard-priorities" class="list-stack"></div>
+          </div>
+        </section>
+
+        <!-- PLANNING -->
+        <section class="view" id="view-planning">
+          <div class="card">
+            <div class="card-header">
+              <h2>Devoirs & contrÃ´les</h2>
+              <button class="btn btn-primary btn-sm" id="add-hw-btn">+ Ajouter</button>
+            </div>
+            <div class="filter-tabs" style="margin-bottom:12px">
+              <button class="filter-pill active" data-hw-filter="all">Tous</button>
+              <button class="filter-pill" data-hw-filter="test">ContrÃ´les</button>
+              <button class="filter-pill" data-hw-filter="todo">Ã€ faire</button>
+            </div>
+            <div id="homework-list" class="list-stack"></div>
+          </div>
+        </section>
+
+        <!-- REVISIONS & GEMINI -->
+        <section class="view" id="view-revisions">
+          <div class="card">
+            <div class="card-header">
+              <h2>Fiches de rÃ©vision</h2>
+              <div class="btn-row">
+                <label class="btn btn-secondary btn-sm file-btn">
+                  ðŸ“‚ Importer
+                  <input type="file" id="rev-import-file" accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.md" hidden />
+                </label>
+                <button class="btn btn-primary btn-sm" id="rev-new-sheet-btn">+ Fiche</button>
+              </div>
+            </div>
+            <div class="rev-filters">
+              <input type="search" id="rev-search" class="input" placeholder="Rechercher..." />
+              <select id="rev-subject-filter" class="input-select"></select>
+            </div>
+            <div id="rev-sheet-list" class="rev-sheet-list"></div>
+          </div>
+
+          <div class="card print-area">
+            <div class="card-header">
+              <h2 id="rev-editor-title">Ã‰diteur</h2>
+              <div class="btn-row no-print">
+                <button type="button" class="btn btn-secondary btn-sm" id="rev-toggle-preview-btn">AperÃ§u</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="rev-print-pdf-btn">PDF</button>
+                <button type="button" class="btn btn-danger btn-sm" id="rev-delete-sheet-btn">âœ•</button>
+              </div>
+            </div>
+
+            <form id="rev-sheet-form" class="form-stack">
+              <input type="text" id="rev-sheet-title" class="input" placeholder="Titre de la fiche" required />
+              <select id="rev-sheet-subject" class="input" required></select>
+              <textarea id="rev-sheet-content" class="input rev-textarea" rows="8" placeholder="## Essentiel&#10;- Point clÃ©"></textarea>
+              <div id="rev-editor-preview" class="md-preview" style="display:none"></div>
+              <div class="btn-row no-print">
+                <button type="submit" class="btn btn-primary btn-sm">ðŸ’¾ Sauvegarder</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="rev-plan-btn">âœ¨ Plan IA</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="rev-quiz-btn">â“ QCM IA</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="rev-fc-btn">ðŸƒ Flashcards</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card gemini-card no-print">
+            <div class="card-header">
+              <h2>API Gemini (Plan, Fiche & QCM)</h2>
+              <span class="gemini-status-pill" id="gemini-status-pill">Off</span>
+            </div>
+            <div class="form-stack">
+              <input type="password" id="gemini-api-key" class="input" placeholder="ClÃ© API Gemini (AIza...)" autocomplete="off" />
+              <select id="gemini-model" class="input">
+                <option value="gemini-2.5-flash">gemini-2.5-flash (RecommandÃ©)</option>
+                <option value="gemini-flash-latest">gemini-flash-latest</option>
+                <option value="gemini-pro-latest">gemini-pro-latest</option>
+              </select>
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary btn-sm" id="gemini-save-key-btn">Enregistrer clÃ©</button>
+                <input type="text" id="gemini-topic" class="input" style="flex:1" placeholder="Sujet / chapitre..." />
+              </div>
+              <div class="gemini-btn-grid">
+                <button type="button" class="btn btn-primary btn-sm" id="gemini-gen-plan-btn">ðŸ—“ Plan</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="gemini-gen-sheet-btn">ðŸ“„ Fiche</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="gemini-gen-quiz-btn">â“ QCM</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="gemini-gen-fc-btn">ðŸƒ Cards</button>
+              </div>
+              <div id="gemini-output" class="ai-output md-preview">
+                <p class="muted">Le rÃ©sultat Gemini (plan, fiche ou quiz interactif) apparaÃ®tra ici.</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="gemini-save-as-sheet-btn">ðŸ’¾ Enregistrer le rÃ©sultat en fiche</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- FLASHCARDS -->
+        <section class="view" id="view-flashcards">
+          <div class="card">
+            <div class="card-header">
+              <h2 id="fc-review-meta">Flashcards</h2>
+              <select id="fc-subject-filter" class="input-select"></select>
+            </div>
+            <div id="fc-study-area" class="fc-study-area"></div>
+          </div>
+
+          <div class="card">
+            <h2>Nouvelle flashcard</h2>
+            <form id="fc-add-form" class="form-stack">
+              <select id="fc-new-subject" class="input" required></select>
+              <input id="fc-new-front" class="input" placeholder="Question (recto)" required />
+              <input id="fc-new-back" class="input" placeholder="RÃ©ponse (verso)" required />
+              <button type="submit" class="btn btn-primary">Ajouter</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- GRADES -->
+        <section class="view" id="view-grades">
+          <div class="card">
+            <div class="card-header">
+              <h2>Moyennes par matiÃ¨re</h2>
+              <button class="btn btn-primary btn-sm" id="add-grade-btn">+ Note</button>
+            </div>
+            <div id="grades-bars" class="grades-bars"></div>
+          </div>
+        </section>
+
+        <!-- POMODORO -->
+        <section class="view" id="view-pomodoro">
+          <div class="card pomo-card">
+            <div class="pomo-modes">
+              <button class="pomo-mode active" data-pomo="work">Focus</button>
+              <button class="pomo-mode" data-pomo="short">Pause</button>
+              <button class="pomo-mode" data-pomo="long">Longue</button>
+            </div>
+            <div class="pomo-time" id="pomo-display">25:00</div>
+            <div class="muted" id="pomo-label">PrÃªt Ã  rÃ©viser</div>
+            <div class="btn-row">
+              <button class="btn btn-primary btn-lg" id="pomo-start-btn">DÃ©marrer</button>
+              <button class="btn btn-secondary btn-lg" id="pomo-reset-btn">Reset</button>
+            </div>
+            <div class="muted" id="pomo-stats-line">0 session â€¢ 0 min aujourdâ€™hui</div>
+          </div>
+        </section>
+
+        <!-- PRONOTE -->
+        <section class="view" id="view-pronote">
+          <div class="card">
+            <h2>Synchroniser Pronote (via Wi-Fi PC)</h2>
+            <p class="muted" style="margin:6px 0 12px">
+              Quand cette PWA est ouverte depuis ton PC (<code>Lancer-PronoteRevise-Mobile.bat</code>), colle le JSON du QR Code Pronote + ton PIN Ã  4 chiffres.
+            </p>
+            <form id="qr-form" class="form-stack">
+              <textarea id="qr-json-input" class="input" rows="4" placeholder='{"jeton":"...","login":"...","url":"..."}'></textarea>
+              <input type="password" id="qr-pin-input" class="input" inputmode="numeric" maxlength="4" placeholder="Code PIN (4 chiffres)" />
+              <button type="submit" class="btn btn-primary">Synchroniser Pronote</button>
+            </form>
+            <div class="status-banner" id="qr-status-banner">Toutes tes donnÃ©es restent stockÃ©es localement sur cet iPhone/iPad.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>DonnÃ©es locales</h2>
+              <button class="btn btn-secondary btn-sm" id="reset-demo-btn">Recharger DÃ©mo</button>
+            </div>
+            <p class="muted">Astuce iPhone / iPad : <strong>Safari â†’ Partager â†’ Â« Sur l'Ã©cran d'accueil Â»</strong> pour l'installer comme une vraie application plein Ã©cran.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- iPhone Bottom Tab Bar -->
+    <nav class="bottom-nav no-print">
+      <button class="tab-btn active" data-view="dashboard">ðŸ <span>Accueil</span></button>
+      <button class="tab-btn" data-view="planning">ðŸ“…<span>Planning</span></button>
+      <button class="tab-btn" data-view="revisions">ðŸ“˜<span>RÃ©visions</span></button>
+      <button class="tab-btn" data-view="flashcards">ðŸƒ<span>Cards</span></button>
+      <button class="tab-btn" data-view="pomodoro">â±<span>Focus</span></button>
+    </nav>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title">Ajouter</h2>
+        <button class="icon-btn" id="modal-close">âœ•</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
